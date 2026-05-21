@@ -106,6 +106,14 @@ export function getMainBundlePlugins({ localeFilePaths }) {
           from: ['node_modules/source-map/lib/mappings.wasm'],
           to: ['dist'],
         },
+        ...(JFR_CONVERTER_ENABLED
+          ? [
+              {
+                from: ['src/profile-logic/import/jfr-wasm/jafar.js'],
+                to: ['dist'],
+              },
+            ]
+          : []),
       ],
     }),
     generateHtmlPlugin({
