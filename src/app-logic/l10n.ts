@@ -63,7 +63,11 @@ const RTL_LOCALES = ['ar', 'he', 'fa', 'ps', 'ur'];
  * Returns the locale and the ftl string grouped as an Array.
  */
 export async function fetchMessages(locale: string): Promise<[string, string]> {
-  const path = LOCALE_FILE_PATHS?.[locale] ?? `/locales/${locale}/app.ftl`;
+  const rootRelativePath =
+    LOCALE_FILE_PATHS?.[locale] ?? `/locales/${locale}/app.ftl`;
+  // Custom (fork-only): prefix with PUBLIC_PATH so that locale files resolve
+  // when deployed at a sub-path (e.g. GitHub Pages).
+  const path = `${process.env.PUBLIC_PATH ?? '/'}${rootRelativePath.slice(1)}`;
   const response = await fetch(path, {
     // We want to be able to preload some files. However there are some
     // browser limitations when using preloading for fetched resources:
