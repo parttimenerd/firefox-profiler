@@ -37,6 +37,16 @@ if (JFR_CONVERTER_ENABLED) {
   );
 }
 
+// Optional bundled example .jfr — surfaces as an "(example)" link on the home
+// page when present. Local dev keeps the file under res/example-profiles/; CI
+// records a fresh one and copies it into dist/ after the build (so it survives
+// cleanDist()). Either source is fine.
+const EXAMPLE_JFR_PATH = path.join(
+  projectRoot,
+  'res/example-profiles/akka-uct.jfr'
+);
+const EXAMPLE_JFR_PRESENT = fs.existsSync(EXAMPLE_JFR_PATH);
+
 // Configuration shared by both node and browser builds
 const baseConfig = {
   bundle: true,
@@ -118,6 +128,14 @@ export function getMainBundlePlugins({ localeFilePaths }) {
               },
             ]
           : []),
+        ...(EXAMPLE_JFR_PRESENT
+          ? [
+              {
+                from: ['res/example-profiles/akka-uct.jfr'],
+                to: ['dist/example-profiles'],
+              },
+            ]
+          : []),
       ],
     }),
     generateHtmlPlugin({
@@ -125,6 +143,7 @@ export function getMainBundlePlugins({ localeFilePaths }) {
       entryPoint: 'src/index.tsx',
       templateHTML,
       preloadedLocalePath,
+      jfrConverterEnabled: JFR_CONVERTER_ENABLED,
     }),
   ];
 }

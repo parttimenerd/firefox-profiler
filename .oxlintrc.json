@@ -10,6 +10,8 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "ignorePatterns": [
     "src/profile-logic/import/proto/**",
+    "src/profile-logic/import/jfr-wasm/jafar.js",
+    "src/profile-logic/import/jfr-wasm/jafar/web/**",
     "src/types/libdef/npm/**",
     "profiler-cli/dist/**",
     "res/**",
