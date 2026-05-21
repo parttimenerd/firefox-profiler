@@ -90,6 +90,54 @@ export function fetchSourceCode(
     // Read once here, so that the reducer can drop everything this fetch
     // dispatches after another profile got loaded.
     const generation = getSourceCodeCacheGeneration(state);
+
+    // Custom (fork-only): if the profile provides an explicit per-source URL
+    // (jfrtofp profiles do), fetch directly from that URL and skip the
+    // symbol-server / address-proof flow.
+    const sourceUrlIndex = sources.sourceUrl?.[sourceIndex] ?? null;
+    const sourceUrl =
+      sourceUrlIndex !== null ? stringArray[sourceUrlIndex] : null;
+    if (sourceUrl) {
+      dispatch(
+        beginLoadingSourceCodeFromUrl(sourceIndex, sourceUrl, generation)
+      );
+      let overrideResult: FetchSourceResult;
+      try {
+        const response = await fetch(sourceUrl);
+        if (!response.ok) {
+          throw new Error(
+            `Got ${response.status} (${response.statusText}) for ${sourceUrl}`
+          );
+        }
+        overrideResult = { type: 'SUCCESS', source: await response.text() };
+      } catch (e) {
+        overrideResult = {
+          type: 'ERROR',
+          errors: [
+            {
+              type: 'NETWORK_ERROR',
+              url: sourceUrl,
+              networkErrorMessage: e instanceof Error ? e.message : String(e),
+            },
+          ],
+        };
+      }
+      if (overrideResult.type === 'SUCCESS') {
+        dispatch(
+          finishLoadingSourceCode(
+            sourceIndex,
+            overrideResult.source,
+            generation
+          )
+        );
+      } else {
+        dispatch(
+          failLoadingSourceCode(sourceIndex, overrideResult.errors, generation)
+        );
+      }
+      return overrideResult;
+    }
+
     const delegate = new RegularExternalCommunicationDelegate(
       getBrowserConnection(state),
       {

@@ -624,6 +624,14 @@ function mergeSources(
         (newGeneratedSource !== null
           ? `original-${newGeneratedSource}-${newUrlIndex}`
           : `null-id-${newUrlIndex}`);
+
+      // Custom (fork-only): preserve per-source override URLs through merge.
+      const originalSourceUrlIndex = sources.sourceUrl?.[i] ?? null;
+      const newSourceUrlIndex =
+        originalSourceUrlIndex !== null
+          ? oldStringToNewStringPlusOne[originalSourceUrlIndex] - 1
+          : null;
+
       let insertedSourceIndex = mapOfInsertedSources.get(sourceKey);
       if (insertedSourceIndex === undefined) {
         // Add new source
@@ -635,6 +643,14 @@ function mergeSources(
         newSources.sourceMapURL[insertedSourceIndex] = newSourceMapURLIndex;
         newSources.content[insertedSourceIndex] = sources.content[i];
         newSources.generatedSource[insertedSourceIndex] = newGeneratedSource;
+        if (newSourceUrlIndex !== null) {
+          if (newSources.sourceUrl === undefined) {
+            newSources.sourceUrl = new Array(insertedSourceIndex).fill(null);
+          }
+          newSources.sourceUrl[insertedSourceIndex] = newSourceUrlIndex;
+        } else if (newSources.sourceUrl !== undefined) {
+          newSources.sourceUrl[insertedSourceIndex] = null;
+        }
         newSources.length++;
         mapOfInsertedSources.set(sourceKey, insertedSourceIndex);
       }
@@ -1340,6 +1356,26 @@ export function mergeThreads(threads: RawThread[]): RawThread {
     );
   }
 
+  // Fork-only: union sampleLikeMarkersConfig from all source threads so the
+  // Data Source dropdown still shows alternate strategies on a merged thread.
+  const sampleLikeMarkersConfig = (() => {
+    const seen = new Set<string>();
+    const merged = [];
+    for (const thread of threads) {
+      if (!thread.sampleLikeMarkersConfig) {
+        continue;
+      }
+      for (const config of thread.sampleLikeMarkersConfig) {
+        if (seen.has(config.name)) {
+          continue;
+        }
+        seen.add(config.name);
+        merged.push(config);
+      }
+    }
+    return merged.length > 0 ? merged : undefined;
+  })();
+
   const mergedThread = {
     processType: 'merged',
     processStartupTime,
@@ -1354,6 +1390,7 @@ export function mergeThreads(threads: RawThread[]): RawThread {
     isMainThread: true,
     samples: newSamples,
     markers: newMarkers,
+    sampleLikeMarkersConfig,
   };
 
   return mergedThread;

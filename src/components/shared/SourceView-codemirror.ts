@@ -33,6 +33,7 @@ import {
 import { languages } from '@codemirror/language-data';
 import { classHighlighter } from '@lezer/highlight';
 import { cpp } from '@codemirror/lang-cpp';
+import { java } from '@codemirror/lang-java';
 import { rust } from '@codemirror/lang-rust';
 import { javascript } from '@codemirror/lang-javascript';
 import clamp from 'clamp';
@@ -82,6 +83,10 @@ function _languageForPath(
   }
   if (path.endsWith('.jsx')) {
     return javascript({ jsx: true });
+  }
+  // Custom (fork-only): JFR profiles surface Java source paths.
+  if (path.endsWith('.java')) {
+    return java();
   }
   if (
     path.endsWith('.js') ||

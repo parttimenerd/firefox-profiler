@@ -1217,6 +1217,13 @@ export function extractSamplesLikeTable(
   thread: Thread,
   strategy: CallTreeSummaryStrategy
 ): SamplesLikeTable {
+  // Custom (fork-only): marker-based strategies are namespaced as `marker:NAME`.
+  if (typeof strategy === 'string' && strategy.startsWith('marker:')) {
+    return ProfileData.applyAdditionalStrategy(
+      thread,
+      strategy as `marker:${string}`
+    );
+  }
   switch (strategy) {
     case 'timing':
       return thread.samples;
@@ -1277,7 +1284,12 @@ export function extractSamplesLikeTable(
     }
     /* istanbul ignore next */
     default:
-      throw assertExhaustiveCheck(strategy);
+      // Custom (fork-only): the only remaining variant after the literal cases
+      // is `marker:${string}`, which is handled at the top of the function;
+      // any other value here means the union grew without us updating this code.
+      throw assertExhaustiveCheck(
+        strategy as Exclude<typeof strategy, `marker:${string}`>
+      );
   }
 }
 
@@ -1292,6 +1304,14 @@ export function extractUnfilteredSamplesLikeTable(
   thread: Thread,
   strategy: CallTreeSummaryStrategy
 ): SamplesLikeTable {
+  // Custom (fork-only): marker-based strategies don't null-out their stacks,
+  // so the unfiltered variant returns the same table as the filtered one.
+  if (typeof strategy === 'string' && strategy.startsWith('marker:')) {
+    return ProfileData.applyAdditionalStrategy(
+      thread,
+      strategy as `marker:${string}`
+    );
+  }
   switch (strategy) {
     case 'timing':
       return thread.samples;
@@ -1310,7 +1330,9 @@ export function extractUnfilteredSamplesLikeTable(
       );
     /* istanbul ignore next */
     default:
-      throw assertExhaustiveCheck(strategy);
+      throw assertExhaustiveCheck(
+        strategy as Exclude<typeof strategy, `marker:${string}`>
+      );
   }
 }
 

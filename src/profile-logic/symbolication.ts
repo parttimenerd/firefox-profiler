@@ -961,6 +961,10 @@ function _partiallyApplySymbolicationStep(
             sources.sourceMapURL.push(null);
             sources.content.push(null);
             sources.generatedSource.push(null);
+            // Custom (fork-only): keep sourceUrl in sync if present.
+            if (sources.sourceUrl !== undefined) {
+              sources.sourceUrl.push(null);
+            }
             sources.length++;
             sourceIndexForNativeFilename.set(fileNameStringIndex, sourceIndex);
           }

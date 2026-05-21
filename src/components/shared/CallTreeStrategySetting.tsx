@@ -28,6 +28,11 @@ type OwnProps = {
 type StateProps = {
   readonly callTreeSummaryStrategy: CallTreeSummaryStrategy;
   readonly availableCallTreeSummaryStrategies: CallTreeSummaryStrategy[];
+  // Custom (fork-only): per-thread strategies derived from sampleLikeMarkersConfig.
+  readonly additionalStrategies: ReadonlyArray<{
+    name: `marker:${string}`;
+    label: string;
+  }>;
 };
 
 type DispatchProps = {
@@ -58,8 +63,11 @@ class CallTreeStrategySettingImpl extends PureComponent<Props> {
   };
 
   override render() {
-    const { availableCallTreeSummaryStrategies, callTreeSummaryStrategy } =
-      this.props;
+    const {
+      availableCallTreeSummaryStrategies,
+      callTreeSummaryStrategy,
+      additionalStrategies,
+    } = this.props;
 
     return (
       <>
@@ -79,6 +87,14 @@ class CallTreeStrategySettingImpl extends PureComponent<Props> {
                 <option value={strategy}></option>
               </Localized>
             ))}
+            {/* Custom (fork-only): marker-derived strategies. The label comes
+                from the thread's sampleLikeMarkersConfig so we don't go through
+                Fluent localization. */}
+            {additionalStrategies.map((strategy) => (
+              <option key={strategy.name} value={strategy.name}>
+                {strategy.label}
+              </option>
+            ))}
           </select>
         </label>
       </>
@@ -96,6 +112,8 @@ export const CallTreeStrategySetting = explicitConnect<
       selectedThreadSelectors.getAvailableCallTreeSummaryStrategies(state),
     callTreeSummaryStrategy:
       selectedThreadSelectors.getCallTreeSummaryStrategy(state),
+    additionalStrategies:
+      selectedThreadSelectors.getAdditionalStrategies(state),
   }),
   mapDispatchToProps: {
     changeCallTreeSummaryStrategy,
