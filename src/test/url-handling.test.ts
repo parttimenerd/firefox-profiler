@@ -25,6 +25,7 @@ import {
   changeSelectedMarker,
   changeMarkerTableSort,
   changeFunctionListSort,
+  changeCallTreeSort,
 } from '../actions/profile-view';
 import { changeSelectedTab, changeProfilesToCompare } from '../actions/app';
 import {
@@ -606,6 +607,68 @@ describe('function list sort', function () {
       search: '?functionListSort=bogus-desc',
     });
     expect(getState().urlState.profileSpecific.functionListSort).toBeNull();
+  });
+});
+
+// Custom (fork-only)
+describe('call tree sort', function () {
+  function _getStoreOnCallTree() {
+    const store = _getStoreWithURL();
+    store.dispatch(changeSelectedTab('calltree'));
+    return store;
+  }
+
+  it('omits the natural order from the URL', function () {
+    const { getState } = _getStoreOnCallTree();
+    expect(getQueryStringFromState(getState())).not.toContain('calltreeSort');
+  });
+
+  it('round-trips a sort through the URL', function () {
+    const { getState, dispatch } = _getStoreOnCallTree();
+    dispatch(
+      changeCallTreeSort([
+        { column: 'self', ascending: false },
+        { column: 'total', ascending: true },
+      ])
+    );
+    expect(getQueryStringFromState(getState())).toContain(
+      'calltreeSort=self-desc~total-asc'
+    );
+    const url = urlFromState(getState().urlState);
+    const restored = stateFromLocation({
+      pathname: new URL(url, 'http://localhost').pathname,
+      search: new URL(url, 'http://localhost').search,
+      hash: '',
+    });
+    expect(restored.profileSpecific.callTreeSort).toEqual([
+      { column: 'self', ascending: false },
+      { column: 'total', ascending: true },
+    ]);
+  });
+
+  it('ignores invalid columns', function () {
+    const { getState } = _getStoreWithURL({
+      pathname: '/public/abc/calltree/',
+      search: '?calltreeSort=bogus-desc',
+    });
+    expect(getState().urlState.profileSpecific.callTreeSort).toBeNull();
+  });
+
+  it('omits the sort from the URL on other panels', function () {
+    const { getState, dispatch } = _getStoreOnCallTree();
+    dispatch(changeCallTreeSort([{ column: 'self', ascending: false }]));
+    dispatch(changeSelectedTab('flame-graph'));
+    expect(getQueryStringFromState(getState())).not.toContain('calltreeSort');
+  });
+});
+
+// Custom (fork-only)
+describe('legacy function-table tab', function () {
+  it('opens the function list', function () {
+    const { getState } = _getStoreWithURL({
+      pathname: '/public/abc/function-table/',
+    });
+    expect(getState().urlState.selectedTab).toBe('function-list');
   });
 });
 

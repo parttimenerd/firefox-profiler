@@ -1748,6 +1748,16 @@ export function changeFunctionListSort(
   };
 }
 
+// Custom (fork-only): column sort of the call tree.
+export function changeCallTreeSort(
+  sort: SingleColumnSortState[] | null
+): Action {
+  return {
+    type: 'CHANGE_CALL_TREE_SORT',
+    sort,
+  };
+}
+
 export function changeNetworkSearchString(searchString: string): Action {
   return {
     type: 'CHANGE_NETWORK_SEARCH_STRING',

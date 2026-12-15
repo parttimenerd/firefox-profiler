@@ -34,6 +34,7 @@ import {
   addSourceToTable,
 } from '../fixtures/utils';
 import { ensureExists } from 'firefox-profiler/utils/types';
+import { ColumnSortState } from 'firefox-profiler/components/shared/TreeView';
 import type { CallNodePath, Thread } from 'firefox-profiler/types';
 
 function makeFuncComparator(thread: Thread) {
@@ -728,6 +729,50 @@ describe('function list', function () {
       '- F (total: 1, self: —)',
       '- G (total: 1, self: 1)',
     ]);
+  });
+});
+
+// Custom (fork-only)
+describe('call tree column sort', function () {
+  function getTree() {
+    const { profile } = getProfileFromTextSamples(`
+      A  A  A  A  A
+      B  B  B  C  C
+      D  E  F
+    `);
+    return callTreeFromProfile(profile);
+  }
+
+  function childNames(
+    callTree: ReturnType<typeof callTreeFromProfile>,
+    sort: ColumnSortState | null
+  ) {
+    const [root] = callTree.getRoots(sort);
+    return callTree
+      .getChildren(root, sort)
+      .map((node) => callTree.getDisplayData(node).name);
+  }
+
+  it('is sortable by total and self', function () {
+    expect(
+      getTree()
+        .getSortableColumns()
+        .map((c) => c.column)
+    ).toEqual(['total', 'self']);
+  });
+
+  it('keeps the natural order without a sort', function () {
+    expect(childNames(getTree(), null)).toEqual(['B', 'C']);
+  });
+
+  it('sorts children by self', function () {
+    const sort = new ColumnSortState([{ column: 'self', ascending: false }]);
+    expect(childNames(getTree(), sort)).toEqual(['C', 'B']);
+  });
+
+  it('sorts children by total ascending', function () {
+    const sort = new ColumnSortState([{ column: 'total', ascending: true }]);
+    expect(childNames(getTree(), sort)).toEqual(['C', 'B']);
   });
 });
 

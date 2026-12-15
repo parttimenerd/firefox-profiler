@@ -2,13 +2,18 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 import { PureComponent } from 'react';
+import memoize from 'memoize-immutable';
 import explicitConnect from 'firefox-profiler/utils/connect';
-import { TreeView } from 'firefox-profiler/components/shared/TreeView';
+import {
+  TreeView,
+  ColumnSortState,
+} from 'firefox-profiler/components/shared/TreeView';
 import { CallTreeEmptyReasons } from './CallTreeEmptyReasons';
 import {
   getInvertCallstack,
   getSearchStringsAsRegExp,
   getSelectedThreadsKey,
+  getCallTreeSort,
 } from 'firefox-profiler/selectors/url-state';
 import {
   getScrollToSelectionGeneration,
@@ -26,6 +31,7 @@ import {
   handleCallNodeTransformShortcut,
   changeTableViewOptions,
   updateBottomBoxContentsAndMaybeOpen,
+  changeCallTreeSort,
 } from 'firefox-profiler/actions/profile-view';
 
 import type {
@@ -41,10 +47,15 @@ import type {
 import type { CallTree as CallTreeType } from 'firefox-profiler/profile-logic/call-tree';
 import type { CallNodeInfo } from 'firefox-profiler/profile-logic/call-node-info';
 
+import type { SingleColumnSortState } from 'firefox-profiler/components/shared/TreeView';
 import type { ConnectedProps } from 'firefox-profiler/utils/connect';
 
 import './CallTree.css';
 import { nameColumn, libColumn, treeColumnsForWeightType } from './columns';
+
+// Custom (fork-only): without a user-chosen sort, the call tree keeps its
+// natural order (by total), and no column shows a sort indicator.
+const NATURAL_CALL_TREE_SORT_STATE = new ColumnSortState([]);
 
 type StateProps = {
   readonly threadsKey: ThreadsKey;
@@ -62,6 +73,7 @@ type StateProps = {
   readonly callNodeMaxDepthPlusOne: number;
   readonly weightType: WeightType;
   readonly tableViewOptions: TableViewOptions;
+  readonly sort: SingleColumnSortState[] | null;
 };
 
 type DispatchProps = {
@@ -72,6 +84,7 @@ type DispatchProps = {
   readonly handleCallNodeTransformShortcut: typeof handleCallNodeTransformShortcut;
   readonly updateBottomBoxContentsAndMaybeOpen: typeof updateBottomBoxContentsAndMaybeOpen;
   readonly onTableViewOptionsChange: (param: TableViewOptions) => any;
+  readonly changeCallTreeSort: typeof changeCallTreeSort;
 };
 
 type Props = ConnectedProps<{}, StateProps, DispatchProps>;
@@ -80,6 +93,17 @@ class CallTreeImpl extends PureComponent<Props> {
   _treeView: TreeView<CallNodeDisplayData> | null = null;
   _takeTreeViewRef = (treeView: TreeView<CallNodeDisplayData> | null) => {
     this._treeView = treeView;
+  };
+
+  // Custom (fork-only): column sort of the call tree, stored in the URL.
+  _getColumnSort = memoize((sort: SingleColumnSortState[] | null) =>
+    sort === null ? NATURAL_CALL_TREE_SORT_STATE : new ColumnSortState(sort)
+  );
+
+  _onColumnSortChange = (columnSort: ColumnSortState) => {
+    this.props.changeCallTreeSort(
+      columnSort.entries.length === 0 ? null : columnSort.entries
+    );
   };
 
   override componentDidMount() {
@@ -238,6 +262,7 @@ class CallTreeImpl extends PureComponent<Props> {
       weightType,
       tableViewOptions,
       onTableViewOptionsChange,
+      sort,
     } = this.props;
     if (tree.getRoots().length === 0) {
       return <CallTreeEmptyReasons />;
@@ -266,6 +291,8 @@ class CallTreeImpl extends PureComponent<Props> {
         onDoubleClick={this._onEnterOrDoubleClick}
         viewOptions={tableViewOptions}
         onViewOptionsChange={onTableViewOptionsChange}
+        columnSort={this._getColumnSort(sort)}
+        onColumnSortChange={this._onColumnSortChange}
       />
     );
   }
@@ -295,6 +322,7 @@ export const CallTree = explicitConnect<{}, StateProps, DispatchProps>({
       selectedThreadSelectors.getFilteredCallNodeMaxDepthPlusOne(state),
     weightType: selectedThreadSelectors.getWeightTypeForCallTree(state),
     tableViewOptions: getCurrentTableViewOptions(state),
+    sort: getCallTreeSort(state),
   }),
   mapDispatchToProps: {
     changeSelectedCallNode,
@@ -305,6 +333,7 @@ export const CallTree = explicitConnect<{}, StateProps, DispatchProps>({
     updateBottomBoxContentsAndMaybeOpen,
     onTableViewOptionsChange: (options: TableViewOptions) =>
       changeTableViewOptions('calltree', options),
+    changeCallTreeSort,
   },
   component: CallTreeImpl,
 });

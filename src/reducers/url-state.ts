@@ -221,6 +221,19 @@ const functionListSort: Reducer<SingleColumnSortState[] | null> = (
   }
 };
 
+// Custom (fork-only): column sort of the call tree.
+const callTreeSort: Reducer<SingleColumnSortState[] | null> = (
+  state = null,
+  action
+) => {
+  switch (action.type) {
+    case 'CHANGE_CALL_TREE_SORT':
+      return action.sort;
+    default:
+      return state;
+  }
+};
+
 const networkSearchString: Reducer<string> = (state = '', action) => {
   switch (action.type) {
     case 'CHANGE_NETWORK_SEARCH_STRING':
@@ -898,6 +911,7 @@ const profileSpecific = combineReducers({
   selectedFunctions,
   markerTableSort,
   functionListSort,
+  callTreeSort,
   // The timeline tracks used to be hidden and sorted by thread indexes, rather than
   // track indexes. The only way to migrate this information to tracks-based data is to
   // first retrieve the profile, so they can't be upgraded by the normal url upgrading

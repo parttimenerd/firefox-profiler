@@ -133,6 +133,10 @@ export const getMarkerTableSort: Selector<SingleColumnSortState[] | null> = (
 export const getFunctionListSort: Selector<SingleColumnSortState[] | null> = (
   state
 ) => getProfileSpecificState(state).functionListSort;
+// Custom (fork-only): column sort of the call tree.
+export const getCallTreeSort: Selector<SingleColumnSortState[] | null> = (
+  state
+) => getProfileSpecificState(state).callTreeSort;
 export const getNetworkSearchString: Selector<string> = (state) =>
   getProfileSpecificState(state).networkSearchString;
 export const getSelectedTab: Selector<TabSlug> = (state) =>

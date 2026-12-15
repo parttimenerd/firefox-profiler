@@ -448,6 +448,8 @@ export type ProfileSpecificUrlState = {
   selectedFunctions: SelectedFunctionsPerThread;
   markerTableSort: SingleColumnSortState[] | null;
   functionListSort: SingleColumnSortState[] | null;
+  // Custom (fork-only): column sort of the call tree, null for the natural order.
+  callTreeSort: SingleColumnSortState[] | null;
 };
 
 export type UrlState = {

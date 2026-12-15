@@ -214,6 +214,7 @@ type CallTreeQuery = BaseQuery & {
   hideIdleSamples: null | undefined;
   ctSummary: string;
   functionListSort?: string; // "total-desc~self-asc" — primary first
+  calltreeSort?: string; // Custom (fork-only), same format as functionListSort
   selectedFunc?: number; // Selected function index for the current thread, e.g. 42
 };
 
@@ -266,6 +267,9 @@ type Query = BaseQuery & {
 
   // Function list specific
   functionListSort?: string;
+
+  // Custom (fork-only): call tree specific
+  calltreeSort?: string;
   selectedFunc?: number;
 
   // Network specific
@@ -427,6 +431,11 @@ export function getQueryStringFromUrlState(urlState: UrlState): string {
         if (isBottomBoxFullscreen) {
           query.bottomFullscreen = true;
         }
+      }
+      if (selectedTab === 'calltree') {
+        query.calltreeSort = convertColumnSortToString(
+          urlState.profileSpecific.callTreeSort
+        );
       }
       if (selectedTab === 'function-list') {
         query.functionListSort = convertColumnSortToString(
@@ -668,8 +677,13 @@ export function stateFromLocation(
     tabID = Number(query.tabID);
   }
 
-  const selectedTab =
-    toValidTabSlug(pathParts[selectedTabPathPart]) || 'calltree';
+  // Custom (fork-only): the fork's former "function-table" tab was replaced by
+  // upstream's "function-list" tab. Keep old links working.
+  const rawSelectedTab =
+    pathParts[selectedTabPathPart] === 'function-table'
+      ? 'function-list'
+      : pathParts[selectedTabPathPart];
+  const selectedTab = toValidTabSlug(rawSelectedTab) || 'calltree';
   const sourceView: SourceViewState = {
     scrollGeneration: 0,
     sourceIndex: null,
@@ -772,6 +786,10 @@ export function stateFromLocation(
         query.functionListSort,
         VALID_FUNCTION_LIST_SORT_COLUMNS
       ),
+      callTreeSort: convertColumnSortFromString(
+        query.calltreeSort,
+        VALID_CALL_TREE_SORT_COLUMNS
+      ),
     },
   };
 }
@@ -783,6 +801,8 @@ export function stateFromLocation(
 // encoded as an absent query parameter.
 const VALID_MARKER_SORT_COLUMNS = new Set(['start', 'duration', 'name']);
 const VALID_FUNCTION_LIST_SORT_COLUMNS = new Set(['total', 'self']);
+// Custom (fork-only)
+const VALID_CALL_TREE_SORT_COLUMNS = new Set(['total', 'self']);
 
 function convertColumnSortToString(
   sort: SingleColumnSortState[] | null

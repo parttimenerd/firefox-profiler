@@ -176,31 +176,37 @@ exports[`ProfileCallTreeView with JS Allocations matches the snapshot for JS all
         class="treeViewHeaderColumn treeViewFixedColumn totalPercent"
         style="width: 55px;"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn total"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn total treeViewSortButton sortInactive"
+        data-column="total"
         style="width: 195px;"
         title="The “total size” includes a summary of all of the bytes allocated or
 deallocated while this function was observed to be on the stack. This
 includes both the bytes where the function was actually running, and the
 bytes of the callers from this function."
+        type="button"
       >
         Total Size (bytes)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="1"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn self"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn self treeViewSortButton sortInactive"
+        data-column="self"
         style="width: 100px;"
         title="The “self” bytes includes the bytes allocated or deallocated while this
 function was the end of the stack. If this function called into
 other functions, then the “other” functions’ bytes are not included.
 The “self” bytes are useful for understanding where memory was actually
 allocated or deallocated in the program."
+        type="button"
       >
         Self (bytes)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="2"
@@ -978,31 +984,37 @@ exports[`ProfileCallTreeView with balanced native allocations matches the snapsh
         class="treeViewHeaderColumn treeViewFixedColumn totalPercent"
         style="width: 55px;"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn total"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn total treeViewSortButton sortInactive"
+        data-column="total"
         style="width: 195px;"
         title="The “total size” includes a summary of all of the bytes allocated or
 deallocated while this function was observed to be on the stack. This
 includes both the bytes where the function was actually running, and the
 bytes of the callers from this function."
+        type="button"
       >
         Total Size (bytes)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="1"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn self"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn self treeViewSortButton sortInactive"
+        data-column="self"
         style="width: 100px;"
         title="The “self” bytes includes the bytes allocated or deallocated while this
 function was the end of the stack. If this function called into
 other functions, then the “other” functions’ bytes are not included.
 The “self” bytes are useful for understanding where memory was actually
 allocated or deallocated in the program."
+        type="button"
       >
         Self (bytes)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="2"
@@ -1780,31 +1792,37 @@ exports[`ProfileCallTreeView with balanced native allocations matches the snapsh
         class="treeViewHeaderColumn treeViewFixedColumn totalPercent"
         style="width: 55px;"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn total"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn total treeViewSortButton sortInactive"
+        data-column="total"
         style="width: 195px;"
         title="The “total size” includes a summary of all of the bytes allocated or
 deallocated while this function was observed to be on the stack. This
 includes both the bytes where the function was actually running, and the
 bytes of the callers from this function."
+        type="button"
       >
         Total Size (bytes)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="1"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn self"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn self treeViewSortButton sortInactive"
+        data-column="self"
         style="width: 100px;"
         title="The “self” bytes includes the bytes allocated or deallocated while this
 function was the end of the stack. If this function called into
 other functions, then the “other” functions’ bytes are not included.
 The “self” bytes are useful for understanding where memory was actually
 allocated or deallocated in the program."
+        type="button"
       >
         Self (bytes)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="2"
@@ -2570,31 +2588,37 @@ exports[`ProfileCallTreeView with unbalanced native allocations matches the snap
         class="treeViewHeaderColumn treeViewFixedColumn totalPercent"
         style="width: 55px;"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn total"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn total treeViewSortButton sortInactive"
+        data-column="total"
         style="width: 195px;"
         title="The “total size” includes a summary of all of the bytes allocated or
 deallocated while this function was observed to be on the stack. This
 includes both the bytes where the function was actually running, and the
 bytes of the callers from this function."
+        type="button"
       >
         Total Size (bytes)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="1"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn self"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn self treeViewSortButton sortInactive"
+        data-column="self"
         style="width: 100px;"
         title="The “self” bytes includes the bytes allocated or deallocated while this
 function was the end of the stack. If this function called into
 other functions, then the “other” functions’ bytes are not included.
 The “self” bytes are useful for understanding where memory was actually
 allocated or deallocated in the program."
+        type="button"
       >
         Self (bytes)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="2"
@@ -3360,31 +3384,37 @@ exports[`ProfileCallTreeView with unbalanced native allocations matches the snap
         class="treeViewHeaderColumn treeViewFixedColumn totalPercent"
         style="width: 55px;"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn total"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn total treeViewSortButton sortInactive"
+        data-column="total"
         style="width: 195px;"
         title="The “total size” includes a summary of all of the bytes allocated or
 deallocated while this function was observed to be on the stack. This
 includes both the bytes where the function was actually running, and the
 bytes of the callers from this function."
+        type="button"
       >
         Total Size (bytes)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="1"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn self"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn self treeViewSortButton sortInactive"
+        data-column="self"
         style="width: 100px;"
         title="The “self” bytes includes the bytes allocated or deallocated while this
 function was the end of the stack. If this function called into
 other functions, then the “other” functions’ bytes are not included.
 The “self” bytes are useful for understanding where memory was actually
 allocated or deallocated in the program."
+        type="button"
       >
         Self (bytes)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="2"
@@ -4492,30 +4522,36 @@ exports[`calltree/ProfileCallTreeView renders an inverted call tree 1`] = `
         class="treeViewHeaderColumn treeViewFixedColumn totalPercent"
         style="width: 55px;"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn total"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn total treeViewSortButton sortInactive"
+        data-column="total"
         style="width: 125px;"
         title="The “total” sample count includes a summary of every sample where this
 function was observed to be on the stack. This includes the time where the
 function was actually running, and the time spent in the callers from this
 function."
+        type="button"
       >
         Total (samples)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="1"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn self"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn self treeViewSortButton sortInactive"
+        data-column="self"
         style="width: 80px;"
         title="The “self” sample count only includes the samples where the function was
 the end of the stack. If this function called into other functions,
 then the “other” functions’ counts are not included. The “self” count is useful
 for understanding where time was actually spent in a program."
+        type="button"
       >
         Self
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="2"
@@ -5249,30 +5285,36 @@ exports[`calltree/ProfileCallTreeView renders an unfiltered call tree 1`] = `
         class="treeViewHeaderColumn treeViewFixedColumn totalPercent"
         style="width: 55px;"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn total"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn total treeViewSortButton sortInactive"
+        data-column="total"
         style="width: 125px;"
         title="The “total” sample count includes a summary of every sample where this
 function was observed to be on the stack. This includes the time where the
 function was actually running, and the time spent in the callers from this
 function."
+        type="button"
       >
         Total (samples)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="1"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn self"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn self treeViewSortButton sortInactive"
+        data-column="self"
         style="width: 80px;"
         title="The “self” sample count only includes the samples where the function was
 the end of the stack. If this function called into other functions,
 then the “other” functions’ counts are not included. The “self” count is useful
 for understanding where time was actually spent in a program."
+        type="button"
       >
         Self
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="2"
@@ -6006,30 +6048,36 @@ exports[`calltree/ProfileCallTreeView renders an unfiltered call tree with filen
         class="treeViewHeaderColumn treeViewFixedColumn totalPercent"
         style="width: 55px;"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn total"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn total treeViewSortButton sortInactive"
+        data-column="total"
         style="width: 125px;"
         title="The “total” sample count includes a summary of every sample where this
 function was observed to be on the stack. This includes the time where the
 function was actually running, and the time spent in the callers from this
 function."
+        type="button"
       >
         Total (samples)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="1"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn self"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn self treeViewSortButton sortInactive"
+        data-column="self"
         style="width: 80px;"
         title="The “self” sample count only includes the samples where the function was
 the end of the stack. If this function called into other functions,
 then the “other” functions’ counts are not included. The “self” count is useful
 for understanding where time was actually spent in a program."
+        type="button"
       >
         Self
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="2"
@@ -6547,30 +6595,36 @@ exports[`calltree/ProfileCallTreeView renders call tree with some search strings
         class="treeViewHeaderColumn treeViewFixedColumn totalPercent"
         style="width: 55px;"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn total"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn total treeViewSortButton sortInactive"
+        data-column="total"
         style="width: 125px;"
         title="The “total” sample count includes a summary of every sample where this
 function was observed to be on the stack. This includes the time where the
 function was actually running, and the time spent in the callers from this
 function."
+        type="button"
       >
         Total (samples)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="1"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn self"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn self treeViewSortButton sortInactive"
+        data-column="self"
         style="width: 80px;"
         title="The “self” sample count only includes the samples where the function was
 the end of the stack. If this function called into other functions,
 then the “other” functions’ counts are not included. The “self” count is useful
 for understanding where time was actually spent in a program."
+        type="button"
       >
         Self
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="2"
@@ -7304,30 +7358,36 @@ exports[`calltree/ProfileCallTreeView renders call tree with some search strings
         class="treeViewHeaderColumn treeViewFixedColumn totalPercent"
         style="width: 55px;"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn total"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn total treeViewSortButton sortInactive"
+        data-column="total"
         style="width: 125px;"
         title="The “total” sample count includes a summary of every sample where this
 function was observed to be on the stack. This includes the time where the
 function was actually running, and the time spent in the callers from this
 function."
+        type="button"
       >
         Total (samples)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="1"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn self"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn self treeViewSortButton sortInactive"
+        data-column="self"
         style="width: 80px;"
         title="The “self” sample count only includes the samples where the function was
 the end of the stack. If this function called into other functions,
 then the “other” functions’ counts are not included. The “self” count is useful
 for understanding where time was actually spent in a program."
+        type="button"
       >
         Self
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="2"
@@ -7989,30 +8049,36 @@ exports[`calltree/ProfileCallTreeView renders call tree with some search strings
         class="treeViewHeaderColumn treeViewFixedColumn totalPercent"
         style="width: 55px;"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn total"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn total treeViewSortButton sortInactive"
+        data-column="total"
         style="width: 125px;"
         title="The “total” sample count includes a summary of every sample where this
 function was observed to be on the stack. This includes the time where the
 function was actually running, and the time spent in the callers from this
 function."
+        type="button"
       >
         Total (samples)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="1"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn self"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn self treeViewSortButton sortInactive"
+        data-column="self"
         style="width: 80px;"
         title="The “self” sample count only includes the samples where the function was
 the end of the stack. If this function called into other functions,
 then the “other” functions’ counts are not included. The “self” count is useful
 for understanding where time was actually spent in a program."
+        type="button"
       >
         Self
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="2"
@@ -8674,30 +8740,36 @@ exports[`calltree/ProfileCallTreeView renders call tree with some search strings
         class="treeViewHeaderColumn treeViewFixedColumn totalPercent"
         style="width: 55px;"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn total"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn total treeViewSortButton sortInactive"
+        data-column="total"
         style="width: 125px;"
         title="The “total” sample count includes a summary of every sample where this
 function was observed to be on the stack. This includes the time where the
 function was actually running, and the time spent in the callers from this
 function."
+        type="button"
       >
         Total (samples)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="1"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn self"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn self treeViewSortButton sortInactive"
+        data-column="self"
         style="width: 80px;"
         title="The “self” sample count only includes the samples where the function was
 the end of the stack. If this function called into other functions,
 then the “other” functions’ counts are not included. The “self” count is useful
 for understanding where time was actually spent in a program."
+        type="button"
       >
         Self
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="2"
@@ -9216,30 +9288,36 @@ exports[`calltree/ProfileCallTreeView renders call tree with some search strings
         class="treeViewHeaderColumn treeViewFixedColumn totalPercent"
         style="width: 55px;"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn total"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn total treeViewSortButton sortInactive"
+        data-column="total"
         style="width: 125px;"
         title="The “total” sample count includes a summary of every sample where this
 function was observed to be on the stack. This includes the time where the
 function was actually running, and the time spent in the callers from this
 function."
+        type="button"
       >
         Total (samples)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="1"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn self"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn self treeViewSortButton sortInactive"
+        data-column="self"
         style="width: 80px;"
         title="The “self” sample count only includes the samples where the function was
 the end of the stack. If this function called into other functions,
 then the “other” functions’ counts are not included. The “self” count is useful
 for understanding where time was actually spent in a program."
+        type="button"
       >
         Self
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="2"
@@ -9758,30 +9836,36 @@ exports[`calltree/ProfileCallTreeView renders call tree with some search strings
         class="treeViewHeaderColumn treeViewFixedColumn totalPercent"
         style="width: 55px;"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn total"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn total treeViewSortButton sortInactive"
+        data-column="total"
         style="width: 125px;"
         title="The “total” sample count includes a summary of every sample where this
 function was observed to be on the stack. This includes the time where the
 function was actually running, and the time spent in the callers from this
 function."
+        type="button"
       >
         Total (samples)
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="1"
       />
-      <span
-        class="treeViewHeaderColumn treeViewFixedColumn self"
+      <button
+        aria-sort="none"
+        class="treeViewHeaderColumn treeViewFixedColumn self treeViewSortButton sortInactive"
+        data-column="self"
         style="width: 80px;"
         title="The “self” sample count only includes the samples where the function was
 the end of the stack. If this function called into other functions,
 then the “other” functions’ counts are not included. The “self” count is useful
 for understanding where time was actually spent in a program."
+        type="button"
       >
         Self
-      </span>
+      </button>
       <span
         class="treeViewHeaderColumnDivider isResizable"
         data-column-index="2"

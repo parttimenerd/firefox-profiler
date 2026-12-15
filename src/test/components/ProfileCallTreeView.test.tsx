@@ -14,6 +14,7 @@ import {
 } from 'firefox-profiler/test/fixtures/testing-library';
 import { selectedThreadSelectors } from '../../selectors/per-thread';
 import { getScrollToSelectionGeneration } from 'firefox-profiler/selectors/profile';
+import { getCallTreeSort } from 'firefox-profiler/selectors/url-state';
 import { ProfileCallTreeView } from '../../components/calltree/ProfileCallTreeView';
 import { CallNodeContextMenu } from '../../components/shared/CallNodeContextMenu';
 import { processGeckoProfile } from '../../profile-logic/process-profile';
@@ -103,6 +104,32 @@ describe('calltree/ProfileCallTreeView', function () {
   it('renders an unfiltered call tree', () => {
     const { container } = setup();
     expect(container.firstChild).toMatchSnapshot();
+  });
+
+  // Custom (fork-only)
+  it('sorts the call tree when clicking a sortable column header', () => {
+    const { profile } = getProfileFromTextSamples(`
+      A  A  A  A  A
+      B  B  B  C  C
+      D  E  F
+    `);
+    const { container, getState, getRowElement } = setup(profile);
+    const rowIndex = (name: string) =>
+      screen.getAllByRole('treeitem').indexOf(getRowElement(name));
+
+    // Natural order: B (total 3) before C (total 2).
+    expect(rowIndex('C')).toBeGreaterThan(rowIndex('B'));
+
+    const selfHeader = ensureExists(
+      container.querySelector('.treeViewHeaderColumn[data-column="self"]')
+    ) as HTMLElement;
+    fireFullClick(selfHeader);
+
+    expect(getCallTreeSort(getState())).toEqual([
+      { column: 'self', ascending: false },
+    ]);
+    // By self: C (self 2) before B (self 0).
+    expect(rowIndex('C')).toBeLessThan(rowIndex('B'));
   });
 
   it('renders an unfiltered call tree with filenames', () => {

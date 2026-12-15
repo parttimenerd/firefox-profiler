@@ -596,6 +596,11 @@ type UrlStateAction =
       readonly sort: SingleColumnSortState[] | null;
     }
   | {
+      // Custom (fork-only): column sort of the call tree.
+      readonly type: 'CHANGE_CALL_TREE_SORT';
+      readonly sort: SingleColumnSortState[] | null;
+    }
+  | {
       readonly type: 'CHANGE_NETWORK_SEARCH_STRING';
       readonly searchString: string;
     }

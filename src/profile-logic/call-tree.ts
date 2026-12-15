@@ -122,6 +122,30 @@ interface CallTreeInternal {
   sortRoots(roots: CallNodeChildren, sort: ColumnSortState): CallNodeChildren;
 }
 
+// Custom (fork-only): columns of the (non-function-list) call trees that the
+// user can sort by, and the sort function shared by the roots and children.
+const CALL_TREE_SORTABLE_COLUMNS: SortableColumn[] = [
+  { column: 'total', prefersDescending: true },
+  { column: 'self', prefersDescending: true },
+];
+
+function sortCallNodesBySelfOrTotal(
+  internal: CallTreeInternal,
+  nodes: CallNodeChildren,
+  sort: ColumnSortState
+): CallNodeChildren {
+  return sort.sortItems(nodes, (a, b, column) => {
+    switch (column) {
+      case 'self':
+        return internal.getSelf(a) - internal.getSelf(b);
+      case 'total':
+        return internal.getTotal(a) - internal.getTotal(b);
+      default:
+        return 0;
+    }
+  });
+}
+
 export class CallTreeInternalNonInverted implements CallTreeInternal {
   _callNodeInfo: CallNodeInfo;
   _callNodeTable: CallNodeTable;
@@ -209,14 +233,14 @@ export class CallTreeInternalNonInverted implements CallTreeInternal {
     return this._callNodeInfo.getCallNodePathFromIndex(maxNode);
   }
 
-  // The call tree's own order (by total sample count) is the intended order,
-  // so no columns are user-sortable.
+  // Custom (fork-only): the call tree can be sorted by self and total. The
+  // default (no sort state) is the natural order by total.
   getSortableColumns(): SortableColumn[] {
-    return [];
+    return CALL_TREE_SORTABLE_COLUMNS;
   }
 
-  sortRoots(roots: CallNodeChildren, _sort: ColumnSortState): CallNodeChildren {
-    return roots;
+  sortRoots(roots: CallNodeChildren, sort: ColumnSortState): CallNodeChildren {
+    return sortCallNodesBySelfOrTotal(this, roots, sort);
   }
 }
 
@@ -396,14 +420,14 @@ class CallTreeInternalInverted implements CallTreeInternal {
     return callPath;
   }
 
-  // The call tree's own order (by total sample count) is the intended order,
-  // so no columns are user-sortable.
+  // Custom (fork-only): the call tree can be sorted by self and total. The
+  // default (no sort state) is the natural order by total.
   getSortableColumns(): SortableColumn[] {
-    return [];
+    return CALL_TREE_SORTABLE_COLUMNS;
   }
 
-  sortRoots(roots: CallNodeChildren, _sort: ColumnSortState): CallNodeChildren {
-    return roots;
+  sortRoots(roots: CallNodeChildren, sort: ColumnSortState): CallNodeChildren {
+    return sortCallNodesBySelfOrTotal(this, roots, sort);
   }
 }
 
@@ -460,13 +484,20 @@ export class CallTree {
     return this._internal.sortRoots(this._roots, sort);
   }
 
-  getChildren(callNodeIndex: IndexIntoCallNodeTable): CallNodeChildren {
+  getChildren(
+    callNodeIndex: IndexIntoCallNodeTable,
+    // Custom (fork-only): sort the children, too, not only the roots.
+    sort: ColumnSortState | null = null
+  ): CallNodeChildren {
     let children = this._children[callNodeIndex];
     if (children === undefined) {
       children = this._internal.createChildren(callNodeIndex);
       this._children[callNodeIndex] = children;
     }
-    return children;
+    if (sort === null || sort.entries.length === 0 || children.length < 2) {
+      return children;
+    }
+    return sortCallNodesBySelfOrTotal(this._internal, children, sort);
   }
 
   hasChildren(callNodeIndex: IndexIntoCallNodeTable): boolean {
